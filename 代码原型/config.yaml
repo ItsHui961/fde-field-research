@@ -1,0 +1,53 @@
+# ============================================================
+# 智能体系统统一配置文件 —— 所有可变参数集中于此，禁止写死在代码里
+# ============================================================
+
+server:                        # Web 服务配置段
+  host: "127.0.0.1"            # 监听地址：仅本机访问（试点期不对外暴露）
+  port: 8000                   # 监听端口：FastAPI 默认 8000
+
+ollama:                        # Ollama 本地大模型配置段
+  host: "http://127.0.0.1:11434"  # Ollama 服务地址：本机默认端口，勿写死进代码
+  model: "qwen2.5:7b"          # 模型名称：已与用户确认使用 qwen2.5:7b
+  timeout: 120                 # 单次推理超时秒数：7B 模型 CPU 推理可能较慢
+  temperature: 0.2             # 低温度：排课建议要求稳定可复现，不要发散
+
+data_paths:                    # 数据文件路径配置段（全部为本地 JSON，试点期用文件库）
+  courses: "data/courses.json"         # 课程表（只读红线：程序任何接口不得写入）
+  enrollments: "data/enrollments.json" # 学生选课记录（人工确认后才可写）
+  audit_log: "data/audit_log.json"     # 审计日志（只追加、不修改、不删除）
+
+red_lines:                     # 数据红线（硬约束），每条都会在安全审查中强制执行
+  forbid_auto_curriculum: true # 红线1：禁止自动改变培养计划（训练中心教育-018/021）
+  advice_needs_human: true     # 红线2：所有建议必须人工确认后才生效（教育-024）
+  read_only_courses: true      # 红线3：课程/培养方案数据接口只读（教育-012）
+  never_overwrite_record: true # 红线4：错误建议不得覆盖原记录，只能标记待确认（教育-024）
+  audit_everything: true       # 红线5：每条建议留审计痕迹（业务编号/版本/签核人，教育-033）
+
+roles:                         # 四角色权限矩阵（对应用户确认的四角色方案）
+  admin:                       # 教务主任：全局决策
+    description: "教务主任（顾明岚）—— 立项决策、验收口径"
+    permissions: ["conflict:read", "advice:create", "advice:confirm", "audit:read", "course:read"]
+  scheduler:                   # 排课专员：日常执行与签核
+    description: "排课专员（唐映秋）—— 流程执行、复核签核"
+    permissions: ["conflict:read", "advice:create", "advice:confirm", "course:read"]
+  quality:                     # 教学质量专员：风控与审计，可否决
+    description: "教学质量专员（傅景）—— 风险控制、审计查看、可否决"
+    permissions: ["conflict:read", "advice:veto", "audit:read", "course:read"]
+  viewer:                      # 普通用户（辅导员等）：只读
+    description: "普通用户（辅导员/教师）—— 只读查询"
+    permissions: ["conflict:read", "course:read"]
+
+users:                         # 演示用账号表：正式环境必须替换为独立认证服务
+  - token: "token-guwulan-admin"      # 教务主任的访问令牌
+    name: "顾明岚"
+    role: "admin"
+  - token: "token-tangyingqiu-scheduler"  # 排课专员的访问令牌
+    name: "唐映秋"
+    role: "scheduler"
+  - token: "token-fujing-quality"     # 教学质量专员的访问令牌
+    name: "傅景"
+    role: "quality"
+  - token: "token-viewer-001"         # 普通用户的访问令牌
+    name: "林亦舟"
+    role: "viewer"

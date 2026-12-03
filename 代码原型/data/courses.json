@@ -1,0 +1,6 @@
+[
+  {"id": "CS101", "name": "Python 程序设计", "teacher": "秦芮", "capacity": 40, "enrolled": 41, "schedule": "周一1-2节", "room": "A101", "prereq": [], "maintenance": false},
+  {"id": "CS201", "name": "数据结构", "teacher": "叶书", "capacity": 40, "enrolled": 35, "schedule": "周一3-4节", "room": "A102", "prereq": ["CS101"], "maintenance": false},
+  {"id": "CS301", "name": "机器学习", "teacher": "傅景", "capacity": 30, "enrolled": 28, "schedule": "周一2-3节", "room": "B201", "prereq": ["CS201"], "maintenance": false},
+  {"id": "EE110", "name": "电路基础", "teacher": "叶书", "capacity": 45, "enrolled": 42, "schedule": "周二1-2节", "room": "实训室3", "prereq": [], "maintenance": true}
+]

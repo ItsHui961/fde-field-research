@@ -1,0 +1,6 @@
+[
+  {"student": "张同学", "course_id": "CS201", "status": "enrolled"},
+  {"student": "张同学", "course_id": "CS301", "status": "enrolled"},
+  {"student": "张同学", "course_id": "EE110", "status": "enrolled"},
+  {"student": "李同学", "course_id": "CS101", "status": "enrolled"}
+]

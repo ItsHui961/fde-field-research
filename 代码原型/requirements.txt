@@ -1,0 +1,5 @@
+# 依赖清单 —— 版本下限经过验证，不要随意降级
+fastapi>=0.110.0     # Web 框架：路由 + 依赖注入
+uvicorn>=0.29.0      # ASGI 服务器：运行 FastAPI
+pyyaml>=6.0          # 解析 config.yaml
+requests>=2.31.0     # HTTP 客户端：调用 Ollama 与验证脚本共用
